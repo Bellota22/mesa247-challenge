@@ -1,0 +1,10 @@
+[
+  { "id": "rev1", "restaurantId": "r1", "author": "Ana", "rating": 4.9, "comment": "Experiencia increíble, impecable.", "date": "2026-01-10" },
+  { "id": "rev2", "restaurantId": "r1", "author": "Luis", "rating": 4.7, "comment": "Muy bueno, volvería sin dudar.", "date": "2026-01-08" },
+  { "id": "rev3", "restaurantId": "r2", "author": "María", "rating": 4.8, "comment": "Sabores nikkei top.", "date": "2026-01-09" },
+  { "id": "rev4", "restaurantId": "r2", "author": "Diego", "rating": 4.5, "comment": "Excelente servicio.", "date": "2026-01-05" },
+  { "id": "rev5", "restaurantId": "r4", "author": "Cami", "rating": 4.4, "comment": "Pastas muy buenas y porciones ok.", "date": "2026-01-03" },
+  { "id": "rev6", "restaurantId": "r5", "author": "Pedro", "rating": 4.2, "comment": "Brunch rico, buen café.", "date": "2026-01-11" },
+  { "id": "rev7", "restaurantId": "r7", "author": "Sofía", "rating": 4.6, "comment": "Opciones veggie súper!", "date": "2026-01-12" },
+  { "id": "rev8", "restaurantId": "r10", "author": "Val", "rating": 4.5, "comment": "Ideal para trabajar un rato.", "date": "2026-01-06" }
+]

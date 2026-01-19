@@ -1,57 +1,94 @@
-import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+//app/(tabs)/_layout.tsx
+import React from "react";
+import { Tabs, Link } from "expo-router";
+import { Pressable, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { useTheme } from "@/src/components/useTheme";
 
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
+function TabIcon({
+  name,
+  color,
+}: {
+  name: React.ComponentProps<typeof Ionicons>["name"];
   color: string;
 }) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
+  return <Ionicons size={22} name={name} color={color} />;
 }
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { colors, isDark, toggleScheme } = useTheme();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
+        headerStyle: { backgroundColor: colors.bg },
+        headerShadowVisible: false,
+        headerTitleStyle: { color: colors.text, fontWeight: "800" },
+
+        tabBarStyle: {
+          backgroundColor: colors.bg,
+          borderTopColor: colors.border,
+        },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.muted,
+
+        // ✅ Botón global (aplica a todas las tabs, se puede override por pantalla)
+        headerRight: () => (
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            <Pressable
+              onPress={toggleScheme}
+              style={{ paddingHorizontal: 12, paddingVertical: 8 }}
+              hitSlop={8}
+            >
+              {({ pressed }) => (
+                <Ionicons
+                  name={isDark ? "sunny-outline" : "moon-outline"}
+                  size={22}
+                  color={colors.text}
+                  style={{ opacity: pressed ? 0.6 : 1 }}
+                />
+              )}
+            </Pressable>
+
+            <Link href="/" asChild>
+              <Pressable style={{ paddingHorizontal: 14, paddingVertical: 8 }}>
                 {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
+                  <Ionicons
+                    name="information-circle-outline"
+                    size={22}
+                    color={colors.text}
+                    style={{ opacity: pressed ? 0.6 : 1 }}
                   />
                 )}
               </Pressable>
             </Link>
+          </View>
+        ),
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Mesa 24/7",
+          tabBarLabel: "Explorar",
+          tabBarIcon: ({ color, focused }) => (
+            <TabIcon
+              name={focused ? "compass" : "compass-outline"}
+              color={color}
+            />
           ),
         }}
       />
+
       <Tabs.Screen
         name="two"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: "Favoritos",
+          tabBarLabel: "Favoritos",
+          tabBarIcon: ({ color, focused }) => (
+            <TabIcon name={focused ? "heart" : "heart-outline"} color={color} />
+          ),
         }}
       />
     </Tabs>

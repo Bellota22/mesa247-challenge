@@ -1,0 +1,21 @@
+appId: pe.gvill.mesa247app
+---
+- launchApp
+- assertVisible: "Mesa 24/7"
+
+# Abre un restaurante por texto (puedes cambiar "Centralito" por el que siempre aparezca)
+- tapOn: "Centralito"
+
+# En detalle (o card) marca favorito
+- tapOn:
+    id: "favorite-toggle"
+
+# Vuelve
+- back
+
+# Verifica que sigue visible el restaurante (smoke básico)
+- assertVisible: "Centralito"
+
+# Opcional: ir a la tab Favoritos y verificar que aparece
+- tapOn: "Favoritos"
+- assertVisible: "Centralito"
